@@ -21,6 +21,9 @@ main{padding:0 20px 40px;display:grid;gap:18px;max-width:1500px;margin:0 auto}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.camtile{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card)}
+.tilebody{flex:1;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:14px;text-align:center;background:#1d2c3a}
+.tilebody b{font-size:17px;color:var(--snow)}.tilebody span{font-size:13px;color:var(--mute)}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .cam{background:#000;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .cam iframe,.cam img{display:block;width:100%;aspect-ratio:16/9;border:0;object-fit:cover;background:#000}
@@ -76,7 +79,7 @@ ul.links li{margin:3px 0}
 
 <section>
   <h2>Star Valley cameras</h2>
-  <h3>Afton</h3>
+  <h3>Afton and Star Valley Ranch</h3>
   <div class="grid3">
     <div class="cam"><iframe data-src="https://www.youtube.com/embed/VyzULEX4WHU?autoplay=1&mute=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy" title="Afton airport, north view"></iframe>
       <div class="cap"><span>Afton airport, north view (live video)</span><a href="https://www.youtube.com/live/VyzULEX4WHU" target="_blank" rel="noopener">open</a></div></div>
@@ -84,6 +87,7 @@ ul.links li{margin:3px 0}
       <div class="cap"><span>Afton airport, southwest view (live video)</span><a href="https://www.youtube.com/live/vtvF24QRI5k" target="_blank" rel="noopener">open</a></div></div>
     <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1511450470/day" allowfullscreen loading="lazy" title="Afton, Swift Creek"></iframe>
       <div class="cap"><span>Afton, Swift Creek</span><a href="https://www.windy.com/webcams/1511450470" target="_blank" rel="noopener">open</a></div></div>
+    <a class="cam camtile" href="https://www.starvalleyweather.com/" target="_blank" rel="noopener"><div class="tilebody"><b>Star Valley Ranch cameras</b><span>South view, plus Bedford east view. Opens Star Valley Weather in a new tab.</span></div><div class="cap"><span>Star Valley Ranch</span><span>open</span></div></a>
   </div>
   <h3 style="margin-top:14px">Mountain cameras, Greys River area (Bridger-Teton Avalanche Center)</h3>
   <div class="grid4">
@@ -105,7 +109,7 @@ ul.links li{margin:3px 0}
     <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1597141893/day" allowfullscreen loading="lazy" title="Thayne, looking south"></iframe>
       <div class="cap"><span>Thayne, looking south</span><a href="https://www.windy.com/webcams/1597141893" target="_blank" rel="noopener">open</a></div></div>
   </div>
-  <p class="note">The airport cameras are live video from the Town of Afton. The mountain cameras are still images that reload here every 5 minutes. The highway and Swift Creek frames show the newest image; press play for the last 24 hours. Opens in a new tab: <a href="https://www.seejh.com/webcams/starvalley/northview/" target="_blank" rel="noopener">Star Valley Ranch, north view (SeeJH)</a> · <a href="https://www.seejh.com/webcams/starvalley/bedford/" target="_blank" rel="noopener">Bedford (SeeJH)</a> · <a href="https://www.earthcam.com/usa/wyoming/afton" target="_blank" rel="noopener">Afton town (EarthCam)</a> · <a href="https://www.wyoroad.info/highway/webcameras/view?site=US89SaltPass" target="_blank" rel="noopener">Salt River Pass (WYDOT)</a></p>
+  <p class="note">The airport cameras are live video from the Town of Afton. The mountain cameras are still images that reload here every 5 minutes. The highway and Swift Creek frames show the newest image; press play for the last 24 hours. The Star Valley Ranch cameras belong to a private webcam service and cannot be shown inside this page, so that tile opens them on Star Valley Weather. Also in a new tab: <a href="https://www.earthcam.com/usa/wyoming/afton" target="_blank" rel="noopener">Afton town (EarthCam)</a> · <a href="https://www.wyoroad.info/highway/webcameras/view?site=US89SaltPass" target="_blank" rel="noopener">Salt River Pass (WYDOT)</a></p>
 </section>
 
 <section>
