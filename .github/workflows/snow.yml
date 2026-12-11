@@ -1,0 +1,51 @@
+name: Update snow data
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch SNOTEL readings
+        run: |
+          BEG=$(TZ=America/Denver date -d '14 days ago' +%F)
+          END=$(TZ=America/Denver date +%F)
+          URL="https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=353:WY:SNTL,868:WY:SNTL,419:WY:SNTL&elements=SNWD,WTEQ&duration=DAILY&beginDate=$BEG&endDate=$END"
+          if curl -fsS --max-time 60 --retry 4 --retry-delay 20 --retry-all-errors "$URL" -o /tmp/sn.json; then
+            python3 - <<'PY'
+          import json, datetime
+          d = json.load(open('/tmp/sn.json'))
+          ok = isinstance(d, list) and len(d) == 3 and all(any(e.get('values') for e in s.get('data', [])) for s in d)
+          if ok:
+              json.dump({'fetched': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'data': d}, open('data/snotel.json', 'w'))
+              print('saved')
+          else:
+              print('response not usable; keeping the old copy')
+          PY
+          else
+            echo "NRCS server not answering; keeping the old copy"
+          fi
+      - name: Commit if readings changed
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          new = json.load(open('data/snotel.json'))['data']
+          try:
+              old = json.loads(subprocess.check_output(['git', 'show', 'HEAD:data/snotel.json']))['data']
+          except Exception:
+              old = None
+          open('/tmp/changed', 'w').write('1' if new != old else '0')
+          PY
+          if [ "$(cat /tmp/changed)" = "1" ]; then
+            git config user.name "snow-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/snotel.json
+            git commit -m "Update snow station readings"
+            git push
+          else
+            git checkout -- data/snotel.json
+          fi
