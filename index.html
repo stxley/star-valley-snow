@@ -80,11 +80,11 @@ ul.links li{margin:3px 0}
   <h2>Star Valley cameras</h2>
   <h3>Afton and Star Valley Ranch</h3>
   <div class="grid3">
-    <div class="cam"><iframe data-src="https://www.youtube.com/embed/VyzULEX4WHU?autoplay=1&mute=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy" title="Afton airport, north view"></iframe>
+    <div class="cam"><iframe data-src="https://www.youtube.com/embed/VyzULEX4WHU?autoplay=1&mute=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Afton airport, north view"></iframe>
       <div class="cap"><span>Afton airport, north view (live video)</span><a href="https://www.youtube.com/live/VyzULEX4WHU" target="_blank" rel="noopener">open</a></div></div>
-    <div class="cam"><iframe data-src="https://www.youtube.com/embed/vtvF24QRI5k?autoplay=1&mute=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy" title="Afton airport, southwest view"></iframe>
+    <div class="cam"><iframe data-src="https://www.youtube.com/embed/vtvF24QRI5k?autoplay=1&mute=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Afton airport, southwest view"></iframe>
       <div class="cap"><span>Afton airport, southwest view (live video)</span><a href="https://www.youtube.com/live/vtvF24QRI5k" target="_blank" rel="noopener">open</a></div></div>
-    <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1511450470/day" allowfullscreen loading="lazy" title="Afton, Swift Creek"></iframe>
+    <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1511450470/day" allowfullscreen title="Afton, Swift Creek"></iframe>
       <div class="cap"><span>Afton, Swift Creek</span><a href="https://www.windy.com/webcams/1511450470" target="_blank" rel="noopener">open</a></div></div>
     <a class="svr" href="https://www.starvalleyweather.com/" target="_blank" rel="noopener"><b>▶ Star Valley Ranch cameras</b><span>South view and Bedford east view, on Star Valley Weather (new tab)</span></a>
   </div>
@@ -96,12 +96,12 @@ ul.links li{margin:3px 0}
   </div>
   <h3 style="margin-top:14px">Alpine (US 89)</h3>
   <div class="grid3">
-    <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1710176793/day" allowfullscreen loading="lazy" title="Alpine Junction, looking north"></iframe>
-      <div class="cap"><span>Alpine Junction, looking north</span><a href="https://www.windy.com/webcams/1710176793" target="_blank" rel="noopener">open</a></div></div>
-    <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1597140830/day" allowfullscreen loading="lazy" title="Alpine Junction, Snake River canyon (east)"></iframe>
-      <div class="cap"><span>Alpine Junction, Snake River canyon (east)</span><a href="https://www.windy.com/webcams/1597140830" target="_blank" rel="noopener">open</a></div></div>
+    <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1710176793/day" allowfullscreen title="Alpine Junction, looking north"></iframe>
+      <div class="cap"><span>Alpine Junction, looking north</span><a href="https://www.wyoroad.info/highway/webcameras/view?site=US89AlpineJct" target="_blank" rel="noopener">open live</a></div></div>
+    <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1597140830/day" allowfullscreen title="Alpine Junction, Snake River canyon (east)"></iframe>
+      <div class="cap"><span>Alpine Junction, Snake River canyon (east)</span><a href="https://www.wyoroad.info/highway/webcameras/view?site=US89AlpineJct" target="_blank" rel="noopener">open live</a></div></div>
   </div>
-  <p class="note">The airport cameras are live video from the Town of Afton. The mountain cameras are still images that reload here every 5 minutes. The highway and Swift Creek frames show the newest image; press play for the last 24 hours. The Star Valley Ranch cameras belong to a private webcam service and cannot be shown inside this page, so that tile opens them on Star Valley Weather. Also in a new tab: <a href="https://www.earthcam.com/usa/wyoming/afton" target="_blank" rel="noopener">Afton town (EarthCam)</a> · <a href="https://www.wyoroad.info/highway/webcameras/view?site=US89SaltPass" target="_blank" rel="noopener">Salt River Pass (WYDOT)</a></p>
+  <p class="note">Every camera reloads each time you open or come back to this page. The airport cameras are live video; if one shows a still picture with a play button, tap it to go live. The mountain cameras are the newest still image and reload every 5 minutes. The Alpine and Swift Creek frames come through Windy, which can run about 10 minutes behind; "open live" on the Alpine cameras goes to the Wyoming DOT page with the newest image. The Star Valley Ranch cameras belong to a private webcam service and cannot be shown inside this page, so that button opens them on Star Valley Weather. Also in a new tab: <a href="https://www.earthcam.com/usa/wyoming/afton" target="_blank" rel="noopener">Afton town (EarthCam)</a> · <a href="https://www.wyoroad.info/highway/webcameras/view?site=US89SaltPass" target="_blank" rel="noopener">Salt River Pass (WYDOT)</a></p>
 </section>
 
 <section>
@@ -168,8 +168,13 @@ const inTrip=()=>false;
 const fmt=(v,d=1)=>v==null||isNaN(v)?'–':Number(v).toFixed(d);
 
 
-function mtn(){document.querySelectorAll('img[data-m]').forEach(i=>{i.src='https://wxstns.net/wxstns/jhnet/'+i.dataset.m+'.jpg?'+Math.floor(Date.now()/3e5)})}
-function cams(){document.querySelectorAll('iframe[data-src]').forEach(f=>{if(f.src!==f.dataset.src)f.src=f.dataset.src});mtn()}
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now()}else if(hiddenAt&&Date.now()-hiddenAt>45000){hiddenAt=0;loadAll()}});
+window.addEventListener('pageshow',e=>{if(e.persisted)loadAll()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*=".jpg"]');if(a)a.href=a.href.split('?')[0]+'?'+Date.now()});
+const fresh=u=>u+(u.indexOf('?')<0?'?':'&')+'cb='+Date.now();
+function mtn(){document.querySelectorAll('img[data-m]').forEach(i=>{i.src='https://wxstns.net/wxstns/jhnet/'+i.dataset.m+'.jpg?'+Date.now()})}
+function cams(){document.querySelectorAll('iframe[data-src]').forEach(f=>{f.src=fresh(f.dataset.src)});mtn()}
 async function getJSON(u,ms=20000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{headers:{Accept:'application/geo+json, application/json'},signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){throw new Error(e.name==='AbortError'?'no answer':e.message)}finally{clearTimeout(t)}}
 
 
@@ -308,7 +313,7 @@ $('refresh').addEventListener('click',loadAll);
 loadAll();
 setInterval(data,60*60*1000);
 setInterval(mtn,5*60*1000);
-setInterval(()=>{document.querySelectorAll('iframe[data-src*="windy"]').forEach(f=>{f.src=f.dataset.src})},10*60*1000);
+setInterval(()=>{document.querySelectorAll('iframe[data-src*="windy"]').forEach(f=>{f.src=fresh(f.dataset.src)})},5*60*1000);
 </script>
 </body>
 </html>
