@@ -276,11 +276,31 @@ function snotelRender(data,savedNote){
   if(!n)throw new Error('no stations in response');
 }
 
+async function hourly(){
+  try{
+    const b=new Date(Date.now()-864e5),e=new Date(Date.now()+864e5);
+    const d=await getJSON('https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets='+Object.keys(SN).join(',')+'&elements=SNWD,WTEQ&duration=HOURLY&beginDate='+dayKey(b)+'&endDate='+dayKey(e),12000);
+    for(const st of d){
+      const nm=SN[st.stationTriplet];if(!nm)continue;
+      const last={};
+      for(const x of st.data||[]){const c=x.stationElement&&x.stationElement.elementCode;const v=(x.values||[]).filter(v=>v.value!=null).pop();if(v)last[c]=v}
+      const el=$(nm[0]),big=el.querySelectorAll('.big');
+      if(!last.SNWD||big.length<2)continue;
+      big[0].textContent=fmt(last.SNWD.value,0)+'"';
+      if(last.WTEQ)big[1].textContent=fmt(last.WTEQ.value)+'"';
+      const t=String(last.SNWD.date),h=+t.slice(11,13);
+      const lab=dayLab(t.slice(0,10))+' '+((h%12)||12)+':'+t.slice(14,16)+(h<12?' AM':' PM');
+      el.querySelectorAll('.hr').forEach(n=>n.remove());
+      el.insertAdjacentHTML('beforeend','<div class="note hr">Depth and water at the top are the latest hourly reading: '+esc(lab)+', station clock. The table and the depth changes use NRCS daily values, which can run a day behind.</div>');
+    }
+  }catch(e){}
+}
 async function snotel(){
   const end=new Date(), beg=new Date(Date.now()-14*864e5);
   const u='https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets='+Object.keys(SN).join(',')+'&elements=SNWD,WTEQ&duration=DAILY&beginDate='+dayKey(beg)+'&endDate='+dayKey(end);
   try{
     snotelRender(await getJSON(u,12000));
+    hourly();
     $('model').innerHTML='';
   }catch(e){
     try{
