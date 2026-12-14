@@ -228,16 +228,27 @@ function snotelCard(elId,title,rows){
 
 async function avy(){
   const el=$('avy'),fb='https://bridgertetonavalanchecenter.org/forecasts/#/salt-river-and-wyoming-ranges/';
+  const LV={1:['Low','#50b848','#111'],2:['Moderate','#fff200','#111'],3:['Considerable','#f7941e','#111'],4:['High','#ed1c24','#fff'],5:['Extreme','#231f20','#fff']};
+  const BANDS=['Upper elevation','Middle elevation','Lower elevation'];
+  const chip=v=>{const l=LV[v];return l?'<span style="display:inline-block;font-weight:800;padding:6px 12px;border-radius:6px;background:'+l[1]+';color:'+l[2]+'">'+v+' - '+l[0]+'</span>':'<span style="display:inline-block;font-weight:700;padding:6px 12px;border-radius:6px;background:#888;color:#111">No rating</span>'};
+  const rows=d=>[['upper',BANDS[0]],['middle',BANDS[1]],['lower',BANDS[2]]].map(b=>'<div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0"><span style="min-width:200px;font-size:13.5px">'+b[1]+'</span>'+chip(d[b[0]])+'</div>').join('');
   try{
-    const d=await getJSON('https://api.avalanche.org/v2/public/products/map-layer/BTAC');
-    const z=d.features.find(f=>/salt river/i.test(f.properties.name));
-    if(!z)throw new Error('zone not found');
-    const p=z.properties,ok=/^#[0-9a-f]{3,8}$/i.test(p.color)?p.color:'#888';
-    const link=String(p.link||'').indexOf('https://')===0?p.link:fb;
-    el.className='avy';
-    el.innerHTML='<span class="chip" style="background:'+ok+'">'+esc(p.danger||'no rating')+'</span><div style="flex:1;min-width:220px"><div>'+esc(p.travel_advice||'')+'</div><div class="note">Bridger-Teton Avalanche Center, '+(/no rating/i.test(p.danger||'no rating')?'no rating posted right now. The center usually posts the day\'s rating in the morning. ':'today\'s rating. ')+'<a href="'+esc(link)+'" target="_blank" rel="noopener">Read the full forecast</a></div></div>';
+    const d=await getJSON('https://api.avalanche.org/v2/public/product?type=forecast&center_id=BTAC&zone_id=2856');
+    const cur=(d.danger||[]).find(x=>x.valid_day==='current'),tom=(d.danger||[]).find(x=>x.valid_day==='tomorrow');
+    if(!cur)throw new Error('no forecast posted');
+    const pubKey=dayKey(new Date(d.published_time)),today=dayKey(new Date()),expired=d.expires_time&&Date.now()>Date.parse(d.expires_time);
+    const nextKey=new Date(Date.parse(pubKey+'T12:00:00Z')+864e5).toISOString().slice(0,10);
+    const z=(d.forecast_zone||[])[0]||{},link=String(z.url||'').indexOf('https://')===0?z.url:fb;
+    const text=h=>new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.trim();
+    let h='<h3>'+(pubKey===today?'Today, ':'Latest forecast: ')+dayLab(pubKey)+'</h3>'+rows(cur);
+    if(pubKey!==today)h+='<div class="err" style="margin:8px 0">This is the most recent forecast the center has posted. Today\'s was not out yet when this page loaded.</div>';
+    if(tom&&nextKey>=today)h+='<h3 style="margin-top:12px">The center\'s outlook for '+dayLab(nextKey)+'</h3>'+rows(tom);
+    const bl=text(d.bottom_line);
+    if(bl)h+='<p style="margin:10px 0 0;font-size:14px"><b>Bottom line'+(pubKey!==today?' ('+dayLab(pubKey)+')':'')+':</b> '+esc(bl)+'</p>';
+    h+='<div class="note">Bridger-Teton Avalanche Center. Posted '+esc(new Date(d.published_time).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' Mountain'+(expired?', expired':'')+'. <a href="'+esc(link)+'" target="_blank" rel="noopener">Read the full forecast</a></div>';
+    el.className='';el.innerHTML=h;
   }catch(e){
-    el.className='err';el.innerHTML='Could not load the avalanche danger rating ('+esc(e.message)+'). <a href="'+fb+'" target="_blank" rel="noopener">Open the Bridger-Teton forecast</a>';
+    el.className='err';el.innerHTML='Could not load the avalanche forecast ('+esc(e.message)+'). <a href="'+fb+'" target="_blank" rel="noopener">Open the avalanche center forecast</a>';
   }
 }
 async function alerts(){
