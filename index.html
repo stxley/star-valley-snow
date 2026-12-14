@@ -191,7 +191,7 @@ async function forecast(elId,title,lat,lon){
       const k=dayKey(new Date(v.validTime.split('/')[0]));
       byDay[k]=(byDay[k]||0)+(v.value||0)/25.4;
     }
-    const keys=Object.keys(byDay).sort();
+    const today=dayKey(new Date());const keys=Object.keys(byDay).sort().filter(k=>k>=today);if(!keys.length)throw new Error('no snow amounts issued yet');
     const total=keys.reduce((s,k)=>s+byDay[k],0);
     const max=Math.max(1,...keys.map(k=>byDay[k]));
     const bars=keys.map(k=>'<div class="bar'+(inTrip(k)?' trip-day':'')+'"><b>'+fmt(byDay[k])+'"</b><i style="height:'+(byDay[k]/max*75)+'%"></i><span>'+dayLab(k)+'</span></div>').join('');
@@ -235,7 +235,7 @@ async function avy(){
     const p=z.properties,ok=/^#[0-9a-f]{3,8}$/i.test(p.color)?p.color:'#888';
     const link=String(p.link||'').indexOf('https://')===0?p.link:fb;
     el.className='avy';
-    el.innerHTML='<span class="chip" style="background:'+ok+'">'+esc(p.danger||'no rating')+'</span><div style="flex:1;min-width:220px"><div>'+esc(p.travel_advice||'')+'</div><div class="note">Bridger-Teton Avalanche Center, today\'s rating. <a href="'+esc(link)+'" target="_blank" rel="noopener">Read the full forecast</a></div></div>';
+    el.innerHTML='<span class="chip" style="background:'+ok+'">'+esc(p.danger||'no rating')+'</span><div style="flex:1;min-width:220px"><div>'+esc(p.travel_advice||'')+'</div><div class="note">Bridger-Teton Avalanche Center, '+(/no rating/i.test(p.danger||'no rating')?'no rating posted right now. The center usually posts the day\'s rating in the morning. ':'today\'s rating. ')+'<a href="'+esc(link)+'" target="_blank" rel="noopener">Read the full forecast</a></div></div>';
   }catch(e){
     el.className='err';el.innerHTML='Could not load the avalanche danger rating ('+esc(e.message)+'). <a href="'+fb+'" target="_blank" rel="noopener">Open the Bridger-Teton forecast</a>';
   }
@@ -307,7 +307,7 @@ async function snotel(){
     try{
       const c=await getJSON('https://raw.githubusercontent.com/stxley/star-valley-snow/main/data/snotel.json?'+Math.floor(Date.now()/3e5));
       const when=new Date(c.fetched).toLocaleString('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-      snotelRender(c.data,'The NRCS server is not answering right now. Showing the copy this site saved '+when+' Mountain; it re-checks every hour.');
+      snotelRender(c.data,'The NRCS server is not answering right now. Showing the copy this site saved '+when+' Mountain; it is refreshed a few times a day.');
       $('model').innerHTML='';
     }catch(e2){
       for(const k in SN)$(SN[k][0]).innerHTML='<h3>'+esc(SN[k][1])+'</h3><div class="err">Could not load SNOTEL data from NRCS right now ('+esc(e.message)+'). Their server goes down at times; use the NRCS report links at the bottom.</div>';
