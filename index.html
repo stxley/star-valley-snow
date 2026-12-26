@@ -7,78 +7,159 @@
 <meta name="description" content="Live Star Valley, Wyoming webcams (Alpine, Thayne, Afton), avalanche danger, measured snow depth and the 7-day snow forecast for Alpine, Afton and the Greys River high country.">
 <meta property="og:title" content="Star Valley snow and cams">
 <meta property="og:description" content="Live webcams, avalanche danger, snow depth and the 7-day snow forecast for Star Valley, Wyoming.">
-<meta name="theme-color" content="#0f1720">
+<meta name="theme-color" content="#0d1b24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1720;--card:#18232f;--line:#2a3948;--ink:#e8eef4;--mute:#93a4b5;--snow:#7cc4ff;--hi:#ffd166;--bad:#ff8a7a}
+/* Cooke City: night spruce base, glacier slate panels, snowfield text, ice blue data, alpenglow rose accent, larch gold for trip days */
+:root{--spruce:#0d1b24;--slate:#172a36;--slate2:#203847;--line:#2c4756;--snowfield:#eef4f7;--mute:#9db3c0;--ice:#8fd3ff;--rose:#f29aa6;--larch:#f3c64b;--bad:#ff9b8a;
+  --sky1:#0b1730;--sky2:#1c2f55;--sky3:#3a4a78;--far:#2a3b5c;--peak:#22314d;--cap:#c9d6ea;--mid:#16263a;--near:#0f1d2c;--tree1:#081019;--tree2:#0e1a27;--ground:#b9c8dc;--stars:1;--glow:1;
+  --disp:"Zilla Slab",Rockwell,Georgia,serif;--body:Barlow,"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
-header{padding:18px 20px 10px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
-h1{margin:0;font-size:24px}
-h2{margin:0 0 10px;font-size:17px}
-h3{margin:0 0 6px;font-size:15px}
-.sub{color:var(--mute);font-size:13px}
-main{padding:0 20px 40px;display:grid;gap:18px;max-width:1500px;margin:0 auto}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.svr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;text-decoration:none;background:var(--snow);color:#06202f;border-radius:8px;padding:12px 16px}
-.svr b{font-size:16px}.svr span{font-size:13px}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.cam{background:#000;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--spruce);color:var(--snowfield);font:16px/1.5 var(--body)}
+a{color:var(--ice)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;line-height:1.15}
+h2{font-size:26px;margin-bottom:14px}
+h3{font-size:18px;margin-bottom:8px;font-weight:600}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--larch);outline-offset:2px}
+.sub,.note{color:var(--mute);font-size:14px;font-family:var(--body);font-weight:400}
+html,body{overflow-x:clip}
+.note{margin-top:10px}
+.err{color:var(--bad);font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero: real photo of Pilot and Index Peaks, graded by the sun's height in Cooke City */
+.hero{position:relative;min-height:min(86vh,760px);overflow:hidden;background:#0d1b24;display:flex;flex-direction:column;justify-content:flex-end}
+.photo{position:absolute;inset:0;background:url(hero.jpg) 50% 30%/cover no-repeat;filter:saturate(var(--sat,.8)) brightness(var(--bri,1));transition:filter 1.2s}
+.grade{position:absolute;inset:0;background:var(--grade,transparent);mix-blend-mode:multiply;transition:background 1.2s}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,36,.28) 0%,rgba(13,27,36,0) 26%,rgba(13,27,36,.1) 52%,rgba(13,27,36,.86) 84%,#0d1b24 100%)}
+#flakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.herotext{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 30px}
+.herotext h1{font-size:clamp(52px,10vw,112px);letter-spacing:-.015em;line-height:.95;text-shadow:0 2px 24px rgba(4,10,20,.6)}
+.herotext .tag{font-size:clamp(17px,2.4vw,22px);margin-top:2px;text-shadow:0 1px 10px rgba(4,10,20,.7)}
+.glance{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:16px}
+.glance div{background:rgba(9,20,30,.62);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
+.glance b{font-weight:600;color:#fff}
+.legend{position:absolute;z-index:2;right:16px;top:16px;background:rgba(9,20,30,.72);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:13.5px;max-width:250px}
+.legend p{margin:0 0 6px;font-weight:600}
+.legend .row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:4px}
+.legend .sw{display:inline-block;min-width:104px;text-align:center;border-radius:4px;padding:1px 8px;font-weight:600;background:#5b6b78;color:#fff}
+.motion{position:absolute;z-index:2;left:16px;top:16px;background:rgba(9,20,30,.72);color:var(--snowfield);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.credit{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:0 20px 10px;font-size:12px;color:rgba(238,244,247,.7)}
+@media(max-width:640px){.hero{min-height:640px}.photo{background-image:url(hero-sm.jpg);background-position:42% 20%}.legend{position:relative;top:auto;right:auto;margin:0 12px 14px;max-width:none;order:3}.herotext{padding-bottom:16px}.motion{top:12px;left:12px}}
+
+/* sticky nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(13,27,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.jump .in{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;align-items:center}
+nav.jump a{color:var(--snowfield);text-decoration:none;padding:13px 12px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+nav.jump a:hover{border-bottom-color:var(--ice)}
+nav.jump button{margin-left:auto;background:var(--ice);color:#06202f;border:0;border-radius:6px;padding:7px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+
+main{max-width:1180px;margin:0 auto;padding:8px 20px 60px}
+main>section{padding:34px 0 30px;border-top:1px solid var(--line)}
+main>section:first-of-type{border-top:0}
+.banner{border-radius:8px;padding:10px 14px;font-size:14.5px;border:1px solid var(--line);background:var(--slate)}
+.banner.alert{border-color:var(--bad);color:var(--bad);margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.camgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.panel,.grid2>[id^="fc-"],.grid2>[id^="sn-"]{background:var(--slate);border-radius:10px;padding:16px}
+
+/* cameras */
+.cam{position:relative;background:#000;border-radius:8px;overflow:hidden}
 .cam iframe,.cam img{display:block;width:100%;aspect-ratio:16/9;border:0;object-fit:cover;background:#000}
-.cam .cap{padding:7px 10px;background:var(--card);font-size:13px;display:flex;justify-content:space-between;gap:8px}
-a{color:var(--snow)}
-button{background:var(--snow);color:#06202f;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
-.trip{background:#1d2c3a;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
-.trip b{color:var(--hi)}
-.big{font-size:30px;font-weight:700;color:var(--snow);line-height:1.1}
-.stats{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 12px}
-.stat .lab{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:8px}
-.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;min-width:0}
-.bar i{display:block;width:100%;background:var(--snow);border-radius:3px 3px 0 0;min-height:1px}
-.bar.trip-day i{background:var(--hi)}
-.bar span{color:var(--mute);white-space:nowrap}
-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.cam .cap{padding:8px 10px;background:var(--slate);font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+.expand{position:absolute;top:8px;right:8px;z-index:3;width:38px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(9,20,30,.7);color:#fff;font-size:19px;line-height:1;cursor:pointer}
+.cam.full{position:fixed;inset:0;z-index:60;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:#000}
+.cam.full iframe,.cam.full img{aspect-ratio:auto;height:auto;max-height:calc(100vh - 110px);flex:1;object-fit:contain}
+.cam.full .expand{display:none}
+#lb{display:none;position:fixed;z-index:70;left:0;right:0;bottom:0;padding:10px;gap:10px;justify-content:center;background:rgba(0,0,0,.6)}
+body.lb #lb{display:flex}body.lb{overflow:hidden}
+#lb button{min-width:74px;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:#132534;color:#fff;cursor:pointer;font-weight:600}
+
+/* forecast */
+.stats{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 10px}
+.lab{color:var(--mute);font-size:13.5px}
+.big{font-family:var(--disp);font-size:34px;font-weight:700;color:var(--ice);line-height:1.1}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12.5px;min-width:0;background:none;border:0;color:inherit;padding:0 0 4px;cursor:pointer;border-radius:6px}
+.bar i{display:block;width:100%;background:var(--ice);border-radius:3px 3px 0 0;min-height:2px;opacity:.75}
+.bar.trip-day i{background:var(--larch)}
+.bar span{color:var(--mute);white-space:nowrap;margin-top:3px}
+.bar.on{background:var(--slate2)}.bar.on i{opacity:1}.bar.on span{color:var(--snowfield);font-weight:600}
+.daytext{margin-top:12px;font-size:14.5px;min-height:60px;border-left:3px solid var(--ice);padding-left:12px}
+.daytext p{margin:0 0 8px}.daytext b{color:var(--larch);font-weight:600}
+
+/* measured snow */
+.stakerow{display:flex;gap:16px;align-items:flex-start}
+.stake{flex:none}
+.stake .pole{fill:#0b1620;stroke:var(--line)}.stake .fill{fill:var(--snowfield)}.stake text{fill:var(--mute);font:11px var(--body)}.stake line{stroke:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
 th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--mute);font-weight:500}
-.note{color:var(--mute);font-size:12.5px;margin-top:8px}
-.err{color:var(--bad);font-size:13px}
-.periods p{margin:6px 0;font-size:13.5px}
-.periods b{color:var(--hi)}
-.banner{border-radius:8px;padding:10px 14px;font-size:14px;border:1px solid var(--line);background:var(--card)}
-.banner.alert{border-color:var(--bad);color:var(--bad)}
-.avy{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.avy .chip{font-weight:800;font-size:20px;padding:10px 16px;border-radius:8px;color:#111;text-transform:uppercase}
+details.tbl summary{cursor:pointer;color:var(--ice);font-size:14px;margin:6px 0}
+
 .outlook{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .outlook img{width:100%;border-radius:6px;background:#fff;display:block}
-details.more{margin-top:8px;font-size:13.5px}details.more summary{cursor:pointer;color:var(--snow)}
-@media(max-width:600px){header{padding:14px 12px 8px}main{padding:0 10px 30px}section{padding:12px}.bars{gap:3px}.bar{font-size:10.5px}h1{font-size:21px}}
 ul.links{margin:0;padding-left:18px;columns:2 300px}
-ul.links li{margin:3px 0}
+ul.links li{margin:4px 0}
+@media(max-width:600px){main{padding:4px 12px 40px}main>section{padding:26px 0 22px}.bars{gap:3px;height:165px}.bar{font-size:10.5px}.bar span{white-space:normal;text-align:center;line-height:1.15}.camgrid{grid-template-columns:1fr}h2{font-size:23px}.grid2{grid-template-columns:1fr}}
+.photo{background-position:30% 40%}
+@media(max-width:640px){.photo{background-position:20% 30%}}
+.credit a{color:inherit}
+.legend{max-width:300px}.legend .row span:first-child{white-space:nowrap}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid2>[id^="ob-"]{background:var(--slate);border-radius:10px;padding:16px}
+.svr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;text-decoration:none;background:var(--ice);color:#06202f;border-radius:8px;padding:12px 16px}
+.svr b{font-size:16px}.svr span{font-size:13.5px}
+.down{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--mute);font-size:13.5px;background:var(--slate2)}
+.bar span{white-space:normal;text-align:center;line-height:1.15}
+.mapimg{width:100%;max-width:820px;border-radius:8px;display:block}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Star Valley snow and cams</h1>
-    <div class="sub">Alpine, Thayne, Afton and the Greys River high country: live cameras, measured snow, avalanche danger and the National Weather Service snow forecast. <span id="stamp"></span></div>
+<header class="hero" id="top">
+  <div class="photo" role="img" aria-label="The Salt River Range rising above the hayfields of Star Valley"></div><div class="grade"></div><div class="scrim"></div>
+  <canvas id="flakes"></canvas>
+  <div class="herotext">
+    <h1>Star Valley</h1>
+    <div class="tag">Alpine, Afton and the Greys River high country. Snow, cameras and avalanche danger, live. <span id="stamp"></span></div>
+    <div class="glance">
+      <div id="g-depth">Willow Creek: loading</div>
+      <div id="g-snow">Today's snow: loading</div>
+    </div>
   </div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <button id="refresh">Refresh everything</button>
+  <div class="legend" id="legend">
+    <p>Avalanche danger</p>
+    <div class="row"><span>Upper elevation</span><span class="sw" id="sw-upper">loading</span></div>
+    <div class="row"><span>Middle elevation</span><span class="sw" id="sw-middle">loading</span></div>
+    <div class="row"><span>Lower elevation</span><span class="sw" id="sw-lower">loading</span></div>
   </div>
+  <button class="motion" id="motion" type="button">Pause snowfall</button>
+  <div class="credit">The Salt River Range from the floor of Star Valley. Photo: <a href="https://commons.wikimedia.org/wiki/File:Salt_River_Range_WY1.jpg" target="_blank" rel="noopener">Acroterion</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons.</div>
 </header>
+
+<nav class="jump" aria-label="Sections"><div class="in">
+  <a href="#avalanche">Avalanche</a><a href="#cameras">Cameras</a><a href="#forecast">Forecast</a><a href="#measured">Snow depth</a><a href="#outlook">Outlook</a><a href="#sources">Sources</a>
+  <button id="refresh" type="button">Refresh</button>
+</div></nav>
+
 <main>
 <div id="alerts"></div>
-<section>
+<section id="avalanche">
   <h2>Avalanche danger, Salt River and Wyoming Ranges</h2>
-  <div id="avy" class="sub">Loading…</div>
+  <div class="panel"><div id="avy" class="sub">Loading…</div></div>
 </section>
 
-<section>
-  <h2>Star Valley cameras</h2>
-  <div class="banner" style="margin-bottom:12px"><b>Camera showing black?</b> Reload the page once or twice, or tap "Refresh everything" at the top. It usually comes up.</div>
+<section id="cameras">
+  <h2>Live cameras</h2>
+  <div class="banner" style="margin-bottom:14px">Tap the corner button on any camera to enlarge it. If one shows black, reload the page once or twice.</div>
   <h3>Afton and Star Valley Ranch</h3>
   <div class="grid3">
     <div class="cam"><iframe data-src="https://www.youtube.com/embed/VyzULEX4WHU?autoplay=1&mute=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Afton airport, north view"></iframe>
@@ -89,13 +170,13 @@ ul.links li{margin:3px 0}
       <div class="cap"><span>Afton, Swift Creek</span><a href="https://www.windy.com/webcams/1511450470" target="_blank" rel="noopener">open</a></div></div>
     <a class="svr" href="https://www.starvalleyweather.com/" target="_blank" rel="noopener"><b>▶ Star Valley Ranch cameras</b><span>South view and Bedford east view, on Star Valley Weather (new tab)</span></a>
   </div>
-  <h3 style="margin-top:14px">Mountain cameras, Greys River area (Bridger-Teton Avalanche Center)</h3>
+  <h3 style="margin-top:22px">Mountain cameras, Greys River area (Bridger-Teton Avalanche Center)</h3>
   <div class="grid4">
     <div class="cam"><img data-m="blindb" alt="Blind Bull Summit, 9,000 ft"><div class="cap"><span>Blind Bull Summit, 9,000 ft</span><a href="https://wxstns.net/wxstns/jhnet/blindb.jpg" target="_blank" rel="noopener">open</a></div></div>
     <div class="cam"><img data-m="deadman" alt="Deadman Mountain, 10,350 ft"><div class="cap"><span>Deadman Mountain, 10,350 ft</span><a href="https://wxstns.net/wxstns/jhnet/deadman.jpg" target="_blank" rel="noopener">open</a></div></div>
     <div class="cam"><img data-m="boxy" alt="Box Y Ranch, 6,650 ft"><div class="cap"><span>Box Y Ranch, 6,650 ft</span><a href="https://wxstns.net/wxstns/jhnet/boxy.jpg" target="_blank" rel="noopener">open</a></div></div>
   </div>
-  <h3 style="margin-top:14px">Alpine (US 89)</h3>
+  <h3 style="margin-top:22px">Alpine (US 89)</h3>
   <div class="grid3">
     <div class="cam"><iframe data-src="https://webcams.windy.com/webcams/public/embed/player/1710176793/day" allowfullscreen title="Alpine Junction, looking north"></iframe>
       <div class="cap"><span>Alpine Junction, looking north</span><a href="https://www.wyoroad.info/highway/webcameras/view?site=US89AlpineJct" target="_blank" rel="noopener">open live</a></div></div>
@@ -105,8 +186,9 @@ ul.links li{margin:3px 0}
   <p class="note">Every camera reloads each time you open or come back to this page. The airport cameras are live video; if one shows a still picture with a play button, tap it to go live. The mountain cameras are the newest still image and reload every 5 minutes. The Alpine and Swift Creek frames come through Windy, which can run about 10 minutes behind; "open live" on the Alpine cameras goes to the Wyoming DOT page with the newest image. The Star Valley Ranch cameras belong to a private webcam service and cannot be shown inside this page, so that button opens them on Star Valley Weather. Also in a new tab: <a href="https://www.earthcam.com/usa/wyoming/afton" target="_blank" rel="noopener">Afton town (EarthCam)</a> · <a href="https://www.wyoroad.info/highway/webcameras/view?site=US89SaltPass" target="_blank" rel="noopener">Salt River Pass (WYDOT)</a></p>
 </section>
 
-<section>
-  <h2>Forecast snow, next 7 days (National Weather Service)</h2>
+<section id="forecast">
+  <h2>Forecast snow, next 7 days</h2>
+  <p class="sub" style="margin:-6px 0 14px">Tap a day to read the National Weather Service forecast for it.</p>
   <div class="grid2">
     <div id="fc-willow"><h3>Willow Creek area</h3><div class="sub">Loading…</div></div>
     <div id="fc-cotton"><h3>Cottonwood Creek area</h3><div class="sub">Loading…</div></div>
@@ -117,29 +199,29 @@ ul.links li{margin:3px 0}
   <p class="note">Daily totals add up the NWS gridded snowfall amounts by Mountain-time day. The NWS grid only reaches about 7 days out.</p>
 </section>
 
-<section>
-  <h2>Recent snow, measured (NRCS SNOTEL)</h2>
+<section id="measured">
+  <h2>Snow on the ground, measured</h2>
   <div class="grid2">
     <div id="sn-868"><h3>Willow Creek SNOTEL, 8,060 ft</h3><div class="sub">Loading…</div></div>
     <div id="sn-419"><h3>Cottonwood Creek SNOTEL, 7,710 ft</h3><div class="sub">Loading…</div></div>
     <div id="sn-353"><h3>Blind Bull Summit SNOTEL, 8,880 ft</h3><div class="sub">Loading…</div></div>
   </div>
-  <p class="note">Willow Creek and Cottonwood Creek are in the Salt River Range east of the valley. Blind Bull Summit is in the Wyoming Range above the Greys River. There is no SNOTEL station on the valley floor. "Change" is the change in snow depth on the ground, which runs lower than actual snowfall because the pack settles.</p>
+  <p class="note">Willow Creek and Cottonwood Creek are in the Salt River Range east of the valley. Blind Bull Summit is in the Wyoming Range above the Greys River. There is no SNOTEL station on the valley floor. Each stake is marked in feet and filled to the current depth. "Change" is the change in snow depth on the ground, which runs lower than actual snowfall because the pack settles.</p>
   <div id="model"></div>
 </section>
 
-<section>
-  <h2>Looking further out (NOAA Climate Prediction Center)</h2>
+<section id="outlook">
+  <h2>Looking further out</h2>
   <div class="outlook">
     <a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/" target="_blank" rel="noopener"><img data-o="610day/610prcp.new.gif" alt="6 to 10 day precipitation outlook"></a>
     <a href="https://www.cpc.ncep.noaa.gov/products/predictions/814day/" target="_blank" rel="noopener"><img data-o="814day/814prcp.new.gif" alt="8 to 14 day precipitation outlook"></a>
     <a href="https://www.cpc.ncep.noaa.gov/products/predictions/610day/" target="_blank" rel="noopener"><img data-o="610day/610temp.new.gif" alt="6 to 10 day temperature outlook"></a>
     <a href="https://www.cpc.ncep.noaa.gov/products/predictions/814day/" target="_blank" rel="noopener"><img data-o="814day/814temp.new.gif" alt="8 to 14 day temperature outlook"></a>
   </div>
-  <p class="note">Odds of wetter or drier, and warmer or colder, than normal for days 6 to 10 and 8 to 14. Green over the northern Rockies means better odds of snow.</p>
+  <p class="note">NOAA Climate Prediction Center: odds of wetter or drier, and warmer or colder, than normal for days 6 to 10 and 8 to 14. Green over the northern Rockies means better odds of snow.</p>
 </section>
 
-<section>
+<section id="sources">
   <h2>Go to the source</h2>
   <ul class="links">
     <li><a href="https://bridgertetonavalanchecenter.org/forecasts/#/salt-river-and-wyoming-ranges/" target="_blank" rel="noopener">Bridger-Teton avalanche forecast, Salt River and Wyoming Ranges</a></li>
@@ -159,8 +241,71 @@ ul.links li{margin:3px 0}
   </ul>
 </section>
 </main>
+<div id="lb"><button type="button" id="lb-prev">Previous</button><button type="button" id="lb-close">Close</button><button type="button" id="lb-next">Next</button></div>
 
 <script>
+/* ---- living scene: sky by sun height, snowfall by today's forecast, danger bands on the peaks ---- */
+window.scene=(function(){
+  const LAT=42.72,LON=-110.93,root=document.documentElement.style;
+  function sunAlt(d){
+    const rad=Math.PI/180,J=d/864e5+2440587.5,n=J-2451545,L=(280.46+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*rad;
+    const lam=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*rad,eps=23.439*rad;
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+    const gmst=(18.697374558+24.06570982441908*n)%24,lst=(gmst*15+LON)*rad,H=lst-ra;
+    return Math.asin(Math.sin(LAT*rad)*Math.sin(dec)+Math.cos(LAT*rad)*Math.cos(dec)*Math.cos(H))/rad;
+  }
+  function sky(){
+    const alt=sunAlt(Date.now()),c=(a,b,x)=>a+(b-a)*Math.max(0,Math.min(1,x));
+    // night below -8 degrees, twilight to +8, full day above
+    const n=Math.max(0,Math.min(1,(-alt+2)/10)),tw=Math.max(0,1-Math.abs(alt)/9);
+    const r=Math.round(c(255,70,n)+tw*40*(1-n)),g=Math.round(c(255,96,n)-tw*30*(1-n)),bl=Math.round(c(255,168,n)-tw*10*(1-n));
+    root.setProperty('--grade','rgb('+Math.min(255,r)+','+Math.max(0,g)+','+Math.max(0,bl)+')');
+    root.setProperty('--sat',String(c(.9,.6,n)));root.setProperty('--bri',String(c(1,.95,n)));
+  }
+  const cv=document.getElementById('flakes'),cx=cv.getContext('2d');let flakes=[],want=0,raf=0;
+  let on=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight}
+  function tick(){
+    raf=0;if(!on||!want){cx.clearRect(0,0,cv.width,cv.height);return}
+    while(flakes.length<want)flakes.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.8+Math.random()*2,v:.5+Math.random()*1.3,d:Math.random()*6.28});
+    flakes.length=want;cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();
+    for(const f of flakes){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.5+.25;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}if(f.x>cv.width)f.x=0;cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,6.28)}
+    cx.fill();raf=requestAnimationFrame(tick);
+  }
+  function run(){if(!raf)raf=requestAnimationFrame(tick)}
+  const btn=document.getElementById('motion');
+  function label(){btn.textContent=want?(on?'Pause snowfall':'Play snowfall'):'No snow falling today';btn.disabled=!want}
+  btn.addEventListener('click',()=>{on=!on;label();run()});
+  addEventListener('resize',size);size();sky();setInterval(sky,5*60*1000);label();
+  const LV={1:['1 Low','#50b848','#111'],2:['2 Moderate','#fff200','#111'],3:['3 Considerable','#f7941e','#111'],4:['4 High','#ed1c24','#fff'],5:['5 Extreme','#231f20','#fff']};
+  return {
+    setSnow(inches){want=inches>0.05?Math.round(Math.min(260,40+inches*45)):0;document.getElementById('g-snow').innerHTML=inches>0.05?'Today\'s snow in Afton: <b>'+inches.toFixed(1)+' in</b>':'Today\'s snow in Afton: <b>none forecast</b>';label();run()},
+    setDepth(d){document.getElementById('g-depth').innerHTML='Willow Creek, 8,060 ft: <b>'+Math.round(d)+' in</b> on the ground'},
+    setDanger(cur,stale){for(const k of ['upper','middle','lower']){const l=LV[cur&&cur[k]],sw=document.getElementById('sw-'+k);sw.textContent=l?l[0]:'No rating';sw.style.background=l?l[1]:'#5b6b78';sw.style.color=l?l[2]:'#fff'}
+      document.querySelector('#legend p').textContent=stale?'Avalanche danger, latest posted forecast':'Avalanche danger today'}
+  };
+})();
+function stake(d,ft){
+  ft=ft||10;const H=150,max=ft*12,h=Math.max(0,Math.min(max,d||0))/max*H;let t='';
+  for(let f=0;f<=ft;f+=ft>5?2:1){const y=10+H-f*12/max*H;t+='<line x1="30" x2="36" y1="'+y+'" y2="'+y+'"/><text x="40" y="'+(y+4)+'">'+f+' ft</text>'}
+  return '<svg class="stake" width="78" height="172" viewBox="0 0 78 172" role="img" aria-label="Snow stake showing '+Math.round(d||0)+' inches"><rect class="pole" x="8" y="10" width="20" height="'+H+'" rx="3"/><rect class="fill" x="8" y="'+(10+H-h)+'" width="20" height="'+h+'" rx="3"/>'+t+'</svg>';
+}
+function decorate(){document.querySelectorAll('.cam').forEach(c=>{if(!c.querySelector('.expand'))c.insertAdjacentHTML('afterbegin','<button class="expand" type="button" aria-label="Enlarge this camera">⤢</button>')})}
+(function(){
+  const all=()=>[...document.querySelectorAll('.cam')];
+  const close=()=>{all().forEach(c=>c.classList.remove('full'));document.body.classList.remove('lb')};
+  const open=c=>{close();c.classList.add('full');document.body.classList.add('lb')};
+  const step=n=>{const a=all(),i=a.findIndex(c=>c.classList.contains('full'));if(i>=0)open(a[(i+n+a.length)%a.length])};
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.expand');if(b)open(b.parentNode)});
+  document.getElementById('lb-close').addEventListener('click',close);
+  document.getElementById('lb-prev').addEventListener('click',()=>step(-1));
+  document.getElementById('lb-next').addEventListener('click',()=>step(1));
+  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('lb'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.bar[data-day]');if(!b)return;const box=b.closest('[id^="fc-"]');box.querySelectorAll('.bar').forEach(x=>x.classList.toggle('on',x===b));box.querySelector('.daytext').innerHTML=(box._byP&&box._byP[b.dataset.day]||[]).join('')||'<p>The written forecast does not reach this day yet.</p>'});
+})();
+</script>
+<script>
+
 const TZ='America/Denver';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -193,14 +338,17 @@ async function forecast(elId,title,lat,lon){
     }
     const today=dayKey(new Date());const keys=Object.keys(byDay).sort().filter(k=>k>=today);if(!keys.length)throw new Error('no snow amounts issued yet');
     const total=keys.reduce((s,k)=>s+byDay[k],0);
+    const byP={};for(const p of fc.properties.periods){const k=dayKey(new Date(p.startTime));(byP[k]=byP[k]||[]).push('<p><b>'+esc(p.name)+':</b> '+esc(p.detailedForecast)+'</p>')}
+    const all=keys.concat(Object.keys(byP).sort().filter(k=>k>keys[keys.length-1]));
     const max=Math.max(1,...keys.map(k=>byDay[k]));
-    const bars=keys.map(k=>'<div class="bar'+(inTrip(k)?' trip-day':'')+'"><b>'+fmt(byDay[k])+'"</b><i style="height:'+(byDay[k]/max*75)+'%"></i><span>'+dayLab(k)+'</span></div>').join('');
-    const pp=fc.properties.periods.map(p=>'<p><b>'+esc(p.name)+':</b> '+esc(p.detailedForecast)+'</p>');const periods=pp.slice(0,2).join('')+'<details class="more"><summary>Rest of the week</summary>'+pp.slice(2).join('')+'</details>';
+    const bars=all.map(k=>'<button type="button" class="bar" data-day="'+k+'"><b>'+(k in byDay?fmt(byDay[k])+'"':'–')+'</b><i style="height:'+((byDay[k]||0)/max*72)+'%"></i><span>'+dayLab(k)+'</span></button>').join('');
+    const periods='<div class="daytext" aria-live="polite">'+((byP[keys[0]]||[]).join('')||'<p>The written forecast does not reach this day yet.</p>')+'</div>';
     const upd=new Date(grid.properties.updateTime).toLocaleString('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
     el.innerHTML='<h3>'+esc(title)+' <span class="sub">NWS grid cell at about '+elevFt.toLocaleString()+' ft</span></h3>'+
       '<div class="stats"><div class="stat"><div class="lab">Forecast total, '+dayLab(keys[0])+' to '+dayLab(keys[keys.length-1])+'</div><div class="big">'+fmt(total)+'"</div></div></div>'+
-      '<div class="bars">'+bars+'</div><div class="periods" style="margin-top:12px">'+periods+'</div>'+
-      '<div class="note">NWS Riverton forecast, updated '+esc(upd)+' Mountain.</div>';
+      '<div class="bars">'+bars+'</div>'+periods+
+      '<div class="note">National Weather Service Riverton, updated '+esc(upd)+' Mountain.</div>';
+    el._byP=byP;const fb=el.querySelector('.bar');if(fb)fb.classList.add('on');if(elId==='fc-afton'&&window.scene)scene.setSnow(byDay[today]||0);
     return keys;
   }catch(e){
     el.innerHTML='<h3>'+esc(title)+'</h3><div class="err">Could not load the NWS forecast ('+esc(e.message)+'). Use the NWS links at the bottom.</div>';
@@ -217,12 +365,13 @@ function snotelCard(elId,title,rows){
   const back=n=>{const i=have.length-1-n;return i>=0?last.depth-have[i].depth:null};
   const sign=v=>v==null?'–':(v>0?'+':'')+fmt(v,0)+'"';
   const body=rows.slice().reverse().map((r,i,a)=>{const prev=a[i+1];const ch=prev&&r.depth!=null&&prev.depth!=null?r.depth-prev.depth:null;return '<tr><td>'+dayLab(r.date)+'</td><td>'+fmt(r.depth,0)+'</td><td>'+sign(ch)+'</td><td>'+fmt(r.swe)+'</td></tr>'}).join('');
-  el.innerHTML='<h3>'+esc(title)+'</h3><div class="stats">'+
+  el.innerHTML='<h3>'+esc(title)+'</h3><div class="stakerow">'+stake(last.depth)+'<div style="flex:1;min-width:0"><div class="stats">'+
     '<div class="stat"><div class="lab">Snow depth</div><div class="big">'+fmt(last.depth,0)+'"</div></div>'+
     '<div class="stat"><div class="lab">Water (SWE)</div><div class="big">'+fmt(last.swe)+'"</div></div>'+
     '<div class="stat"><div class="lab">Depth change 24 h / 3 d / 7 d</div><div class="big" style="font-size:22px">'+sign(back(1))+' / '+sign(back(3))+' / '+sign(back(7))+'</div></div></div>'+
-    '<table><tr><th>Start of day</th><th>Depth (in)</th><th>Change</th><th>SWE (in)</th></tr>'+body+'</table>'+
+    '</div></div><details class="tbl"><summary>Daily readings, last two weeks</summary><table><tr><th>Start of day</th><th>Depth (in)</th><th>Change</th><th>SWE (in)</th></tr>'+body+'</table></details>'+
     '<div class="note">Latest reading: '+dayLab(last.date)+'. Provisional NRCS data.</div>';
+  if(elId==='sn-868'&&window.scene)scene.setDepth(last.depth);
 }
 
 
@@ -237,6 +386,7 @@ async function avy(){
     const cur=(d.danger||[]).find(x=>x.valid_day==='current'),tom=(d.danger||[]).find(x=>x.valid_day==='tomorrow');
     if(!cur)throw new Error('no forecast posted');
     const pubKey=dayKey(new Date(d.published_time)),today=dayKey(new Date()),expired=d.expires_time&&Date.now()>Date.parse(d.expires_time);
+    if(window.scene)scene.setDanger(cur,pubKey!==today);
     const nextKey=new Date(Date.parse(pubKey+'T12:00:00Z')+864e5).toISOString().slice(0,10);
     const z=(d.forecast_zone||[])[0]||{},link=String(z.url||'').indexOf('https://')===0?z.url:fb;
     const text=h=>new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.trim();
@@ -248,7 +398,7 @@ async function avy(){
     h+='<div class="note">Bridger-Teton Avalanche Center. Posted '+esc(new Date(d.published_time).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' Mountain'+(expired?', expired':'')+'. <a href="'+esc(link)+'" target="_blank" rel="noopener">Read the full forecast</a></div>';
     el.className='';el.innerHTML=h;
   }catch(e){
-    el.className='err';el.innerHTML='Could not load the avalanche forecast ('+esc(e.message)+'). <a href="'+fb+'" target="_blank" rel="noopener">Open the avalanche center forecast</a>';
+    if(window.scene)scene.setDanger(null,true);el.className='err';el.innerHTML='Could not load the avalanche forecast ('+esc(e.message)+'). <a href="'+fb+'" target="_blank" rel="noopener">Open the avalanche center forecast</a>';
   }
 }
 async function alerts(){
@@ -298,7 +448,7 @@ async function hourly(){
       for(const x of st.data||[]){const c=x.stationElement&&x.stationElement.elementCode;const v=(x.values||[]).filter(v=>v.value!=null).pop();if(v)last[c]=v}
       const el=$(nm[0]),big=el.querySelectorAll('.big');
       if(!last.SNWD||big.length<2)continue;
-      big[0].textContent=fmt(last.SNWD.value,0)+'"';
+      big[0].textContent=fmt(last.SNWD.value,0)+'"';const sk=el.querySelector('.stake');if(sk)sk.outerHTML=stake(last.SNWD.value);if(nm[0]==='sn-868'&&window.scene)scene.setDepth(last.SNWD.value);
       if(last.WTEQ)big[1].textContent=fmt(last.WTEQ.value)+'"';
       const t=String(last.SNWD.date),h=+t.slice(11,13);
       const lab=dayLab(t.slice(0,10))+' '+((h%12)||12)+':'+t.slice(14,16)+(h<12?' AM':' PM');
@@ -339,7 +489,7 @@ async function modelFallback(){
 const FC=[['fc-willow','Willow Creek area',42.81513,-110.83515],['fc-cotton','Cottonwood Creek area',42.6459,-110.81482],['fc-high','Blind Bull Summit area',42.964,-110.6097],['fc-alpine','Alpine',43.1638,-111.0177],['fc-afton','Afton',42.7249,-110.9319]];
 function data(){FC.forEach(a=>forecast(...a));snotel().then(nowTemp);avy();alerts()}
 function loadAll(){
-  cams();outlooks();data();
+  decorate();cams();outlooks();data();
   $('stamp').textContent='Loaded '+new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' your time.';
 }
 $('refresh').addEventListener('click',loadAll);
@@ -347,6 +497,7 @@ loadAll();
 setInterval(data,60*60*1000);
 setInterval(mtn,5*60*1000);
 setInterval(()=>{document.querySelectorAll('iframe[data-src*="windy"]').forEach(f=>{f.src=fresh(f.dataset.src)})},5*60*1000);
+
 </script>
 </body>
 </html>
